@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fairway Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">On-course tracker</div>
+      <h1>Fairway Counter</h1>
+      <p class="lede">
+        Keep a fast, lightweight tally of every stroke. Built for casual rounds, scrambles, and practice loops.
+      </p>
+      <div class="hero-actions">
+        <button id="start-round" class="btn primary">Start fresh round</button>
+        <button id="reset-strokes" class="btn ghost">Clear strokes</button>
+      </div>
+    </header>
+
+    <section class="panel grid three">
+      <div class="panel-block">
+        <h2>Round setup</h2>
+        <p class="hint">Pick how many holes you are playing and jump in.</p>
+
+        <!-- NEW: Round selector -->
+        <div class="form-row">
+          <label for="round-select">Round</label>
+          <div class="round-select-row">
+            <select id="round-select"></select>
+            <button type="button" id="new-round" class="btn ghost small">New</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="hole-count">Holes</label>
+          <div class="counter-input">
+            <button type="button" id="hole-count-dec" aria-label="decrease hole count">-</button>
+            <input id="hole-count" type="number" min="3" max="27" step="1" value="9">
+            <button type="button" id="hole-count-inc" aria-label="increase hole count">+</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="player-name">Player</label>
+          <input id="player-name" type="text" placeholder="Your name (optional)">
+        </div>
+        <p class="micro">Rounds and players are saved locally so you can close and reopen mid-round.</p>
+      </div>
+
+      <div class="panel-block">
+        <h2>Invite players</h2>
+        <p class="hint">Add friends to this round. Everyone has their own strokes per hole.</p>
+        <div class="form-row">
+          <label for="invite-name">Player name</label>
+          <input id="invite-name" type="text" placeholder="e.g., Sam">
+        </div>
+        <button id="add-player" class="btn primary wide">Add player</button>
+        <p class="micro">Invites stay local; share your screen to play together.</p>
+      </div>
+
+      <div class="panel-block">
+        <h2>Roster</h2>
+        <p class="hint">Tap to make someone active. Active player controls below.</p>
+        <div id="player-roster" class="roster" aria-live="polite"></div>
+        <button id="copy-scorecard" class="btn ghost wide">Copy scorecard</button>
+        <p class="micro" id="copy-status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel-block current-card">
+        <div class="pill">Live hole</div>
+        <div class="current-hole">
+          <div>
+            <p class="label">Hole</p>
+            <div class="current-number"><span id="current-hole-number">1</span>/<span id="total-holes">9</span></div>
+          </div>
+          <div>
+            <p class="label">Strokes</p>
+            <div class="current-number" id="current-hole-strokes">0</div>
+          </div>
+        </div>
+        <div class="current-actions">
+          <button id="add-stroke" class="btn primary wide">+ Hit</button>
+          <button id="remove-stroke" class="btn ghost wide">Undo</button>
+        </div>
+        <div class="current-nav">
+          <button id="prev-hole" class="chip">Prev hole</button>
+          <button id="next-hole" class="chip">Next hole</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="label">Scorecard</p>
+          <h2>Quick strokes per hole</h2>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <p class="label">Total strokes</p>
+            <div class="metric-value" id="total-strokes">0</div>
+          </div>
+          <div class="metric">
+            <p class="label">Average / hole</p>
+            <div class="metric-value" id="average-strokes">0</div>
+          </div>
+          <div class="metric">
+            <p class="label">Holes finished</p>
+            <div class="metric-value" id="holes-played">0</div>
+          </div>
+        </div>
+      </div>
+      <div id="holes-grid" class="holes-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel grid two">
+      <div class="panel-block">
+        <h2>Rounds overview</h2>
+        <p class="hint">Jump between saved rounds. Each one keeps its own strokes and roster.</p>
+        <div id="rounds-list" class="rounds-list" aria-live="polite"></div>
+      </div>
+
+      <div class="panel-block">
+        <h2>Players & profiles</h2>
+        <p class="hint">Profiles can appear in multiple rounds. Names are shared across everything.</p>
+        <div id="profiles-list" class="profiles-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Tip: Tap any hole card to jump to it. All data stays on this device.</p>
+    </footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
